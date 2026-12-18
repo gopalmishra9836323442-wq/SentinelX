@@ -1,0 +1,30 @@
+
+{
+  "manifest_version": 3,
+  "name": "SentinelX - Browser Security Suite",
+  "version": "2.0.0",
+  "description": "Rule-based browser security and warning system.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "downloads",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

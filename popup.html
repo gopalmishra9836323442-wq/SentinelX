@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SentinelX Security Suite</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  width: 340px;
+  padding: 16px;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+
+h2 {
+  color: #65e6c2;
+  margin: 0 0 5px;
+}
+
+.sub {
+  color: #aab7c8;
+  font-size: 12px;
+}
+
+.card {
+  background: #1c293b;
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 10px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.num {
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.small {
+  font-size: 11px;
+  color: #bdc8d8;
+}
+
+button {
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#toggle { background: #65e6c2; }
+
+#clear {
+  background: #35465d;
+  color: white;
+}
+
+#site, .event {
+  overflow-wrap: anywhere;
+}
+
+#site { font-size: 12px; }
+
+#events {
+  max-height: 170px;
+  overflow-y: auto;
+}
+
+.event {
+  border-bottom: 1px solid #35465d;
+  padding: 8px 0;
+  font-size: 12px;
+}
+
+.green { color: #65e6c2; }
+.red { color: #ff8585; }
+</style>
+</head>
+
+<body>
+
+<h2>🛡️ SentinelX</h2>
+<div class="sub">Rule-based Browser Security Suite v2.0</div>
+
+<div class="card">
+  <b>Protection:</b>
+  <span id="status">Loading...</span>
+  <br><br>
+  <button id="toggle">Loading...</button>
+</div>
+
+<div class="card">
+  <div class="stats">
+    <div>
+      <div class="num" id="scans">0</div>
+      <div class="small">Scans</div>
+    </div>
+
+    <div>
+      <div class="num" id="warnings">0</div>
+      <div class="small">Warnings</div>
+    </div>
+
+    <div>
+      <div class="num" id="downloads">0</div>
+      <div class="small">Downloads</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <b>Privacy Guard</b>
+  <p id="site">Checking website...</p>
+</div>
+
+<div class="card">
+  <b>Security Activity</b>
+  <div id="events"></div>
+  <br>
+  <button id="clear">Clear History</button>
+</div>
+
+<div class="card small">
+  Website Guard · Download Guard · Redirect Guard ·
+  Privacy Guard · Security Dashboard
+  <br><br>
+  Basic rule-based prototype. Not a full antivirus.
+</div>
+
+<script src="popup.js"></script>
+
+</body>
+</html>
